@@ -1,0 +1,47 @@
+<!doctype html><html lang=es><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-h/wO/xMykTo40PGewT5MIZDqW8snwm2U9cLrmYwMqmw='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name=viewport content="width=device-width,initial-scale=1"><title>La Capital · Tres orígenes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263b46,#111d27 55%,#0a121a);min-height:100vh;color:#f4e9d3;font:16px/1.4 Georgia}main{width:min(94%,740px);margin:auto;padding:24px 4px}header,footer,.line{display:flex;align-items:center;justify-content:space-between}small,label,legend{font:bold 11px/1.3 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#e8bb77}a{color:#eed3a5}header a{font-size:14px}h1{font-size:clamp(32px,6vw,49px);font-weight:400;margin:15px 0 0}p{margin:6px 0 15px;color:#ccdbdb}button,input,select{font:inherit;color:#f8efd8;border:1px solid #52616a;background:#162531;border-radius:5px;padding:11px;min-width:0;width:100%}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--accent,#e4b875);box-shadow:inset 0 0 0 1px var(--accent,#e4b875);background:#233542}button[aria-pressed=true]{color:var(--accent,#f9ca88)}#houses{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 12px}#houses button{padding:0 0 10px;overflow:hidden}svg{display:block;width:100%;margin-bottom:7px}b{display:block;font-size:18px}em{font:13px system-ui;color:#d0dadb;display:block}#lore{border-left:2px solid var(--accent);padding:0 10px}#lore strong{color:var(--accent)}.line{gap:10px}.line div{width:50%}label{display:block;margin:12px 0 5px}#jobs{display:flex;gap:6px}#jobs button{padding:9px 1px}#benefit{font:14px/1.4 system-ui;margin:9px 0 14px;color:#afc7c9}#start{background:linear-gradient(110deg,#edc582,#d79b55);color:#231e21;font:bold 18px Georgia;padding:15px}footer{gap:9px;flex-wrap:wrap;justify-content:center;margin:15px 0}footer a{padding:8px;font-size:15px}#old{display:none}#old:not(:empty){display:block;border:1px solid #827254;padding:10px;margin-bottom:12px;text-align:center;text-decoration:none}select{appearance:auto} @media(max-width:540px){main{padding-top:14px}#houses{gap:5px}#houses b{font-size:14px}em{font-size:11px}#jobs button{font-size:14px}#lore{font-size:15px}header small{letter-spacing:1px}}
+</style><main><header><a href="./">← Saga</a><small>◆ La Capital　/　I</small><a href=campana.html>Campaña de Iria y Bel</a></header>
+<h1>El rey del río</h1><p>El rey murió anoche. Antes de que el río devuelva su cuerpo, tres familias ya recibieron órdenes con su sello.</p>
+<a id=old></a><small>01　Elegí tu origen</small><div id=houses></div><p id=lore></p>
+<div class=line><div><label for=name>Tu nombre</label><input id=name value="Aren" maxlength=20 autocomplete=off></div><div><label for=sex>Personaje</label><select id=sex><option>Hombre</option><option>Mujer</option></select></div></div>
+<label>02　Tu oficio</label><div id=jobs></div><p id=benefit></p>
+<button id=start></button><footer id=saves></footer></main>
+<script src=world.js></script><script>
+const el=id=>document.getElementById(id)
+let home=0,job=0
+function banner(o,i){
+let art='',colors=['#87a9ba','#e09b58','#8ec8ba'],seed=17
+function r(n){seed=seed*16807%2147483647;return seed%n}
+function box(x,y,w,h,k){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+k+'"/>'}
+box(0,0,132,76,o.dark)
+for(let j=0;j<9;j++)box(0,12+j*7,132,7,colors[i]+(30+j*8))
+for(let j=0;j<53;j++)box(r(132),r(52),1,1,'#ffecc1')
+for(let x=0;x<132;x++){let h=Math.floor(i===0?9+Math.abs(23*Math.cos(x/13))+r(4):i===1?15+r(3):8+r(2));box(x,76-h,1,h,'#26384b')}
+for(let x of [6,23,96,114]){let y=25+r(18)
+if(i===2){box(x,44,1,20,'#201f30');for(let k=0;k<12;k++)box(x+1,44+k,k,1,'#ffe5ab');box(x-4,62,19,3,'#162432');continue}
+box(x,y,10,76-y,'#162331');for(let k=0;k<10;k++)box(x+5-(k>>1),y-10+k,k+1,1,'#162331');for(let j=0;j<4;j++)box(x+3,y+3+j*7,2,3,'#ffc574')}
+return '<svg viewBox="0 0 132 76" shape-rendering="crispEdges" aria-hidden="true">'+art+'<path d="M40 0H92V46L66 69L40 46Z" fill="'+o.dark+'" stroke="'+o.color+'"/><path transform="translate(38 4)" fill="'+o.color+'" d="'+o.sigil+'"/></svg>'}
+function show(){
+let o=origins[home],g=el('sex').selectedIndex
+el('houses').innerHTML=origins.map((a,i)=>'<button style="--accent:'+a.color+'" aria-pressed="'+(home===i)+'" onclick="home='+i+';show()">'+banner(a,i)+'<b>'+a.house+'</b><em>'+a.place+'</em></button>').join('')
+el('lore').style.setProperty('--accent',o.color);el('lore').innerHTML='<strong>'+o.zone+'</strong> · '+o.kin
+el('jobs').innerHTML=roles.map((a,i)=>'<button aria-pressed="'+(job===i)+'" onclick="job='+i+';show()">'+a[g]+'</button>').join('')
+el('benefit').textContent=roles[job][2];el('start').textContent='Empezar en '+o.place+' →'
+}
+el('sex').onchange=show
+el('start').onclick=()=>{
+let name=clean(el('name').value);if(!name)return alert('Escribí un nombre con letras.')
+if(read(slot(home))&&!confirm('Ya hay una partida de este origen. ¿Reemplazarla? Para continuar, cancelá y elegí tu partida guardada.'))return
+try{localStorage.setItem(slot(home),JSON.stringify({name,sex:el('sex').selectedIndex,job,home,pro:0,x:7,y:9,q:0,loot:[]}))}catch{return alert('Habilitá el almacenamiento local para guardar tu personaje.')}
+location.href='vado.html?c='+home}
+let saves=[]
+origins.forEach((o,i)=>{let a=read(slot(i));if(a)saves.push(['vado.html?c='+i,clean(a.name)+' · '+o.house])})
+if(read('vado.map2'))saves.push(['vado.html','Partida anterior · Vado Real'])
+saves.forEach(([href,name],i)=>{let a=i?document.createElement('a'):el('old');a.href=href;a.textContent='Continuar · '+name;if(i)el('saves').append(a)})
+show()
+</script></html>

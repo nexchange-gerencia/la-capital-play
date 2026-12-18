@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08141e"><title>La Capital · La corona del río</title>
+<link rel=stylesheet href="saga.css"><body>
+<div id=home><div class=mist></div><div id=stars></div>
+<header><span class=brand>♜　VADO REAL</span><button id=audio>♫　Sonido apagado</button></header>
+<main><div class=eyebrow>◆　CRÓNICAS DEL ESTUARIO　◆</div><h1>La Capital</h1><h2>La corona del río</h2>
+<p>El rey se ahogó anoche.<br>Tu madre dejó un lugar más en la mesa.</p>
+<button class=primary onclick="location.href='guerra.html'">Conquista · Dirigí tu ejército →</button>
+<button onclick="location.href='guerra.html#batalla'">⚔ Batalla rápida · 24 contra 30</button>
+<button onclick="location.href='guerra.html#heroe'">Pelear con tu héroe</button><div id=continues></div>
+<button class="" id=newgame>Campaña · Nueva saga　→</button>
+<button id=how>Cómo jugar</button>
+<a href="origenes.html">Archivo · Jugar versiones anteriores</a>
+</main><footer>VIII CAPÍTULOS　 /　 UN JUGADOR <span>0.12</span></footer></div>
+<div id=create hidden></div>
+<div id=game hidden>
+<div id=top><button onclick="pauseGame()" aria-label="Pausa">Ⅱ</button><div id=topTitle></div><button id=sound onclick="toggleAudio()">♫</button><button id=courtBtn onclick="court()">Corte</button><button onclick="journal()">Diario</button></div>
+<div id=play>
+<section id=viewport><canvas id=scene width=544 height=384></canvas>
+<div id=stats><div id=face></div><div id=bars><div id=who></div><div class=meter><i id=life></i></div><div class=meter><i id=energy></i></div></div></div>
+<div id=wealth></div><div id=toast hidden></div>
+<div id=boss hidden></div><span id=tip hidden></span>
+</section>
+<aside>
+<div id=quest></div><div id=control>
+<div id=pad><button data-dir=0 aria-label=Arriba>▲</button><button data-dir=1 aria-label=Izquierda>◀</button><button data-dir=3 aria-label=Derecha>▶</button><button data-dir=2 aria-label=Abajo>▼</button></div>
+<div id=actions><button data-key=w><b>W</b>Usar</button><button data-key=a><b>A</b>Atacar</button><button data-key=s><b>S</b>Cubrir</button><button data-key=d><b>D</b>Esquivar</button></div>
+</div>
+<div id=tools><button onclick="potion()" id=heal></button><button onclick="showMap()">Mapa · M</button><button onclick="help()">Ayuda</button></div>
+<div id=extra></div>
+</aside></div></div>
+<dialog id=modal></dialog>
+<script src=historia.js></script><script src=arte.js></script><script src=corte.js></script><script src=motor.js></script></body></html>

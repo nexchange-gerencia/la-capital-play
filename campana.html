@@ -1,0 +1,75 @@
+<!doctype html><html lang=es><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ig5QUhwHvkBD37SWNovluBzi39hSYgzN9TLpOnKgt+s='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name=viewport content="width=device-width,initial-scale=1"><title>La Capital · La paga de los muertos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302240,#0e0e1d 70%);color:#fff1d4;min-height:100vh;font:16px/1.45 system-ui}main{max-width:700px;margin:auto;padding:12px 16px 40px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer,small,label{font:bold 11px monospace;letter-spacing:1.6px;text-transform:uppercase;color:#ecc48a}header{margin-bottom:12px}canvas{image-rendering:pixelated}#scene{display:block;width:100%;border:1px solid #926058}h1,h2,p{margin:10px 0}h1,h2,b{font-family:Georgia,serif}h1{font-size:clamp(38px,8vw,58px);letter-spacing:2px;text-transform:uppercase;margin:0;line-height:1.15}h2{font-size:29px;line-height:1.15}p{color:#ddd5e4}button{touch-action:manipulation;cursor:pointer;background:#211e34;border:1px solid #51455e;border-radius:4px;padding:12px;color:inherit;font:inherit;width:100%;box-shadow:0 3px #090917}button:hover,button:focus-visible{border-color:#ffc979}button:active{transform:translateY(2px)}button[aria-pressed=true]{background:#403045;border-color:#ffbf76;box-shadow:inset 0 -3px #e69b59}header button,footer button{background:none;font:inherit;padding:8px;width:auto;border:0;box-shadow:none}b{font-size:21px;display:block}em{display:block;font:14px/1.35 system-ui;color:#d6c8dc}label{display:block;margin:18px 0 8px}.hero{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 2px}.hero canvas{width:44px}.gold{background:#ffc47c;color:#241624;border:1px solid #ffdc95;box-shadow:0 4px #9d5344;font-weight:750;margin:12px 0}.choice{text-align:left;margin:6px 0;border-left:3px solid #d99a62}.choice b{font-size:19px}footer{margin-top:16px;border-top:1px solid #45364c;padding-top:9px}section{animation:appear .25s ease-out;padding-top:14px}aside{border-left:2px solid #d9966b;padding:6px 12px;color:#edc393;font:italic 17px/1.35 Georgia;margin:14px 0}summary{cursor:pointer;color:#e7b879;padding:10px 0}details{font-size:14px}center small{display:block;margin-top:6px}.hint{font-size:14px;margin-bottom:0} @keyframes appear{from{opacity:.3;transform:translateY(4px)}}@media(max-width:390px){.hero canvas{width:34px}.hero{gap:4px}main{padding:8px 12px}.hero em{font-size:12px}header{margin-bottom:6px}}
+</style>
+<main><header><a style="color:inherit" href="./">‹ Volver al mapa</a><button onclick="sound=!sound;this.textContent=sound?'♫ Sonido sí':'♫ Sonido no';tone()">♫ Sonido no</button></header><canvas id=scene width=320 height=100 aria-label="Vado Real sobre el río"></canvas><article id=app aria-live=polite></article></main>
+<script>
+let sound=false,ctx,hero=0,alt=1,path=[],seen=[],stage=-1
+function tone(){if(!sound)return;try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=220*2**((path.length*3+hero*5)/12);o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);o.start();o.stop(ctx.currentTime+.4)}catch{}}
+try{seen=JSON.parse(localStorage.vado1||'[]')}catch{}
+const c=scene.getContext('2d')
+function paint(t){
+let seed=75,r=n=>(seed=seed*16807%2147483647)%n,box=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x|0,y|0,w,h)},night=stage>=0&&stage<3,ink='#17162e',lit='#ffc16f'
+let sky=night?['#242249','#393366','#524079','#85517e','#ca6e7a']:['#503760','#98517a','#db6d78','#f79069','#ffbd73']
+sky.forEach((k,i)=>box(0,i*14,320,15,k))
+for(let i=0;i<70;i++)box(r(320),r(39),1,1,'#ffd9a9')
+let sx=stage<0?76:stage*45+40
+for(let y=-16;y<=16;y++){let w=Math.sqrt(262-y*y)|0;box(sx-w,33+y,w*2,1,night?'#dfd4fe':'#ffe7a1')}
+for(let i=0;i<33;i++)box(r(320),r(45),r(46),1+r(3),'#ffaf9755')
+for(let z=0;z<2;z++)for(let x=0;x<320;x++){let y=46+z*13+Math.sin(x*.06+z)*7+Math.cos(x*.17)*3+r(3);box(x,y,1,80,z?'#52365a':'#875074')}
+function tower(x,y,w,h,roof){
+box(x,y,w,h,ink);box(x+1,y+2,w/3|0,h-2,'#513454');box(x-1,y,w+2,2,'#30213d')
+if(roof){for(let j=0;j<w;j++)box(x+(w-j)/2,y-w+j,j+1,1,ink);box(x+(w>>1),y-w-7,1,10,ink);box(x+(w>>1)+1,y-w-6,9,3,'#ed5951');box(x+(w>>1)+4,y-w-3,7,1,'#ed5951')}
+else for(let j=0;j<w;j+=4)box(x+j,y-2,2,2,ink)
+for(let j=5;j<h-2;j+=6)for(let i=2;i<w-1;i+=4)if(r(3))box(x+i,y+j,1,2,lit)
+}
+for(let i=0;i<54;i++){let x=r(320),h=r(14)+4;tower(x,71-h,6+r(7),h,false)}
+for(let [x,y,w,f] of [[186,33,34,0],[191,18,10,1],[208,24,9,1],[174,39,13,1],[222,37,12,1],[156,49,14,0],[236,53,17,0],[36,53,10,1],[276,46,14,1]])tower(x,y,w,75-y,f)
+box(0,70,320,30,'#483357')
+for(let x=0;x<320;x+=32)for(let j=0;j<17;j++){let w=Math.sqrt(174-Math.min(13,14-j)**2)|0;box(x,65+j,16-w,1,ink);box(x+16+w,65+j,16-w,1,ink)}
+box(0,64,320,3,ink);box(0,64,320,1,'#dc8b69')
+for(let i=0;i<290;i++){let x=r(320),y=r(28);box(x+Math.sin(t/600+y)*3,72+y,r(9)+1,1,Math.abs(x-sx)<13+y/2?lit:['#a45a77','#26213e','#694065'][r(3)])}
+for(let i=0;i<9;i++){let x=i*40;box(x,59,1,5,ink);box(x-1,57,3,3,lit)}
+for(let i=0;i<2;i++)for(let j=0;j<24;j++){let h=r(18)+20;box(i?319-j:j,100-h,1,h,ink)}
+}
+setInterval(()=>paint(Date.now()),180)
+function face(id){
+let d=document.getElementById('p'+id).getContext('2d'),pal=['','#16152b',id?'#29556b':'#934637','#fab67e','#663947','#f4d587',id?'#59a0a0':'#d67946']
+;['000011110000','001122221100','012266662210','012222222210','126223333210','122331331321','122333333321','012433443210','011243342110','001155551100','012265562210','126622226621','122221122221'].forEach((s,y)=>[...s].forEach((n,x)=>{if(+n){d.fillStyle=pal[n];d.fillRect(x,y,1,1)}}))}
+const names=['Iria','Bel'],items={T:'Testigo',G:'Guardia',R:'Registro',P:'Paga',F:'Refugio',B:'Bloqueo',A:'Audiencia'}
+const turns=[
+['El muelle','El rey se ahogó. Al alba, la regente cruzará el puente con soldados que llevan seis meses sin cobrar. Nela te muestra un recibo empapado.','«Yo llevé la plata. ¿Quién cobró por los muertos?»','T Escoltar a Nela|La barquera queda a salvo, pero perdés tiempo.','G Reunir a los veteranos|Te jurarán apoyo si defendés el puente.','T Esconder a Nela|Conservás a la única testigo del pago.','R Copiar la nómina|Podés probar que cobraron soldados muertos.'],
+['El archivo','Una vela cae entre los legajos. Al fondo, el sargento custodia el cofre del pan y una lista de firmas. Afuera ya suenan los cuernos.','«Elegí rápido. El techo no va a aguantar.»','R Rescatar la copia sellada|Conservás la prueba para después del incendio.','P Pagar a los veteranos|Ganás su apoyo con la plata del pan.','G Pedirle que declare|El sargento puede negociar en nombre de la guardia.','P Cobrarle un favor al tesorero|Los soldados cobrarán, pero el barrio se queda sin pan.'],
+['El puente','La regente alza su estandarte. Entre la tropa y las puertas esperan las familias del muelle. Solo queda tiempo para dar una orden.','«¿Para quién abrimos paso?»','F Evacuar a las familias|Las barcas sacarán a Nela y a los vecinos.','B Formar una línea|Con guardias o paga podés detener la columna.','A Apelar al Consejo|Con la nómina podés suspender la coronación.','F Comprar el pasaje de las familias|Nela y los vecinos cruzan el río a salvo.']]
+let has=k=>path.includes(k),safe=()=>has('T')||has('F')
+function result(){return !alt?0:has('B')&&(has('G')||has('P'))?1:has('R')&&has('A')?2:has('G')&&has('P')?3:0}
+const titles=['La regente toma la capital','El puente resiste','El Consejo toma el mando','Una corona bajo tutela']
+function choice(title,sub,fn){return '<button class=choice onclick="'+fn+'"><b>'+title+'</b><em>'+sub+'</em></button>'}
+function go(n){stage=n;tone();render();window.scrollTo(0,0)}
+function start(h){hero=h;path=[];go(0)}
+function pick(k){path.push(k);go(path.length)}
+function render(){
+paint(0)
+let s='',h=names[hero],n=result(),next=safe()?'Nela':'el sargento',foot='<footer><button onclick="go(-1)">‹ Menú</button><span>'+seen.length+' / 4 desenlaces</span></footer>'
+if(stage<0){
+s='<center><h1>La Capital</h1><small>◆　La paga de los muertos　◆</small></center><label>01　Elegí protagonista</label><div class=row>'+names.map((a,i)=>'<button class=hero aria-pressed='+ (i===hero)+' onclick="hero='+i+';tone();render()"><canvas id=p'+i+' width=12 height=13></canvas><span><b>'+a+'</b><em>'+(i?'Escribano':'Capitana')+'</em></span></button>').join('')+'</div><p class=hint>'+(hero?'Tenés la lista de los muertos que siguen cobrando. Hacé caer a la regente con una prueba.':'Tenés la llave del puente. Conseguí el apoyo de la guardia o salvá a las familias del muelle.')+'</p><label>02　Elegí historia</label><div class=row>'+['Original','Alternativa'].map((a,i)=>'<button aria-pressed='+(i===alt)+' onclick="alt='+i+';tone();render()">'+a+'</button>').join('')+'</div><p class=hint>'+(alt?'Podés cambiar quién gobierna al amanecer.':'La regente ocupará el palacio. Vos decidís el costo.')+'</p><button class=gold onclick="start(hero)">Comenzar como '+h+'　→</button><details><summary>Crónicas　·　'+seen.length+' de 4 desenlaces</summary>'+titles.map((a,i)=>'<p>'+(seen.includes(i)?'◆ '+a:'◇ Sin descubrir')+'</p>').join('')+'</details>'
+}else if(stage<3){
+let a=turns[stage];s='<small>'+h+'　·　'+(alt?'Alternativa':'Original')+'　·　'+(stage+1)+' / 3</small><h2>'+a[0]+'</h2><p>'+a[1]+'</p><aside>'+a[2]+'</aside>'
+for(let v of a.slice(3+hero*2,5+hero*2)){let [title,sub]=v.slice(2).split('|');if(!alt&&v[0]=='B')sub='Solo podrás ganar tiempo para retirar a los heridos.';if(!alt&&v[0]=='A')sub='Con la nómina abrirás una investigación.';s+=choice(title,sub,"pick('"+v[0]+"')")}
+s+='<p><small>'+(path.map(k=>items[k]).join(' · ')||'Sin apoyos todavía')+'</small></p>'+foot
+}else if(stage===3){
+if(!seen.includes(n)){seen.push(n);try{localStorage.vado1=JSON.stringify(seen)}catch{}}
+s='<small>El alba　·　'+h+'</small><h2>'+titles[n]+'</h2><p>'+[alt?'La columna cruza sin oposición suficiente. La regente reclama el tesoro.':'La columna cruza, tal como cuentan las crónicas. '+(has('B')?'Tu línea permite retirar a los heridos.':has('R')&&has('A')?'El Consejo abre una investigación.':''),'Los veteranos cierran filas. La regente acampa al otro lado y el precio del pan se duplica.','Los nombres de los muertos se leen en voz alta. Se suspende la coronación. El tesorero huye por el río.','Con los salarios al día, la guardia deja pasar a la regente a cambio de elegir al comandante.'][n]+'</p><aside>'+(has('F')?'Nela y las familias escapan en las barcas.':safe()?'Nela está a salvo. Las familias quedan atrapadas.':'Nela desaparece entre el humo.')+(has('P')?' La caja del pan queda vacía.':'')+(has('R')?' Una copia sobrevive al fuego.':'')+'</aside><p>Al volver al archivo, '+h+' muere bajo una viga. La ciudad sigue en pie.</p><button class=gold onclick="go(4)">Continuar como '+next+' →</button>'+foot
+}else if(stage===4){
+s='<small>Legado　·　'+titles[n]+'</small><h2>'+(safe()?'Nela, la barquera':'El sargento')+'</h2><p>'+ (has('R')?(has('A')?'El Consejo ya tiene la nómina. Te pide declarar ante la ciudad.':'Entre los efectos de '+h+' encontrás una nómina con firmas falsas.'):'El archivo ardió. Solo te queda lo que viste esa noche.')+'</p>'+choice('Dar la cara','Arriesgá tu libertad para denunciar el fraude.','go(5)')+choice('Huir río abajo','Sacá a los sobrevivientes antes de que cierren el puerto.','go(6)')+foot
+}else{
+s='<small>Fin del capítulo　·　'+next+'</small><h2>'+(stage===6?'La última barca':has('R')?'Los muertos declaran':'Tu palabra contra la suya')+'</h2><p>'+(stage===6?'Doce personas consiguen escapar con vos. '+(has('A')&&has('R')?'Los consejeros guardan el expediente bajo llave.':'En la capital nadie se anima a hablar.'):has('R')?'Tu declaración y la nómina bastan para embargar los bienes del tesorero. Las familias recuperan la primera cuota.':'Sin el registro, el tribunal desestima tu denuncia. Esa noche, alguien talla los nombres de los muertos en la puerta del palacio.')+'</p><aside>'+titles[n]+'. '+(n===1?'La ciudad sigue sitiada.':n===2?'La silla real sigue vacía.':'La regente conserva el sello real.')+'</aside><button class=gold onclick="start(1-hero)">Revivir la noche como '+names[1-hero]+' →</button>'+foot
+}
+app.innerHTML='<section>'+s+'</section>';if(stage<0){face(0);face(1)}
+}
+render()
+</script></html>

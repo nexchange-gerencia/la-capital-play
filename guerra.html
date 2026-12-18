@@ -1,0 +1,74 @@
+<!doctype html><html lang=es><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name=viewport content="width=device-width,initial-scale=1"><title>La Capital · Guerra de los rehenes</title>
+<link rel=stylesheet href=saga.css><style>
+body{background:linear-gradient(#061420bf,#061420ed),url(reino.webp) center/cover fixed;min-height:100svh}
+section{width:min(1180px,96%);margin:auto;padding:12px 0}
+header{margin-bottom:10px}header button,button{padding:9px;font-size:15px}button.primary{font-size:16px;padding:10px}button:disabled{opacity:.55}
+article{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}aside,.box,dialog{border:1px solid #b29960;background:#0b1a27f7;padding:15px;border-radius:6px}
+canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair;border:1px solid #d3af69;background:#1d4156}
+#bar,#clock,#garrison,#hint,#news,em{font:14px/1.45 system-ui;color:#c9dee4}
+#bar{display:flex;justify-content:space-between;align-items:center;padding:9px;background:#122636;color:#ffd99f}
+#news{padding:9px;background:#08131e;color:#ffe2ae;min-height:55px}
+h2{font-size:26px}h3{color:#fff2d8;margin:6px 0}p{margin:9px 0}#orders,#build{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+#orders button:first-child{grid-column:1/-1}hr{border:0;border-top:1px solid #455367;margin:12px 0}
+dialog{color:#f9edd2;width:min(94%,640px);max-height:94svh}dialog::backdrop{background:#020c17cc;backdrop-filter:blur(5px)}
+dialog button{display:block;margin:9px 0;width:100%;text-align:left}dialog button span{display:block;font-size:18px;color:#ffc974}
+em{display:block}#hero{display:flex;align-items:center;gap:10px}#face{width:58px;flex:none;border:1px solid #be9c62}
+#hint{min-height:42px}#garrison{margin:6px 0;color:#ffd697}#objective{font-size:17px}
+@media(max-width:850px){article{display:block}section{padding-top:5px}header{margin-bottom:5px}aside{padding:9px}#news{min-height:0;font-size:13px;padding:6px}#hero{display:none}hr{margin:6px 0}#bar{font-size:12px;padding:6px}#orders{margin:5px 0}#hint{min-height:0}h2{font-size:21px}#objective{font-size:15px}header button{font-size:13px;padding:7px}small{letter-spacing:1px}}
+aside{display:block}#garrison{position:static}#orders button:first-child:not(.primary){grid-column:auto}
+#pop.battle{width:min(99vw,1000px);padding:10px;max-height:99dvh;overflow:auto}
+.battle canvas{max-width:100%;width:100%;touch-action:none;image-rendering:auto}
+#warbar,#squads,#tactics{display:flex;align-items:center;gap:5px;justify-content:space-between}
+.battle button{margin:4px 0;padding:10px 3px;text-align:center;font:600 14px system-ui;flex:1}
+#squads button[aria-pressed=true]{color:#ffdb88;border:1px solid #ffd072;background:#334458}
+#warbar{font:bold 18px Georgia;padding:5px 0}#warbar b{color:#77dafa}#warbar strong{color:#ff927b}
+#tipWar{font:14px/1.3 system-ui;min-height:37px;margin:5px;color:#f6dab4}
+@media(max-width:560px){.battle button{font-size:12px}#warbar{font-size:15px}#pop.battle{padding:6px}}
+@media(orientation:landscape) and (max-height:580px){#pop.battle{width:98vw;display:grid;grid-template-columns:60% 40%;align-items:center}#arena{grid-column:1;grid-row:1/6}#squads,#tactics{flex-wrap:wrap}#squads button,#tactics button{flex-basis:42%}#tipWar{font-size:12px}}
+
+#melee{display:flex;gap:5px}#champ{color:#ffdb83}#report{cursor:pointer;background:#31252a;border:1px solid #ad8558;color:#ffdeaf;padding:9px;font:14px system-ui}#profile{color:#fbd898}
+@media(max-width:560px){header{gap:3px;flex-wrap:wrap}header button{font-size:12px;padding:6px 4px}header small{display:none}#squads{flex-wrap:wrap}#squads button{font-size:11px;min-width:53px}#champ{min-width:74px!important}}
+@media(orientation:landscape) and (max-height:580px){#melee{flex-wrap:wrap}#melee button{flex-basis:42%}}
+#mission{width:100%;text-align:left;margin:6px 0 0;padding:9px;color:#ffda90;border-color:#b28b54;background:linear-gradient(110deg,#462b29,#1a2530)}#mission[data-ready=true]{border-color:#ffe18d;box-shadow:inset 4px 0 #ffda90}.seal{padding:8px 12px;margin:12px 0;border-left:3px solid #c49e66;color:#edc782;background:#44312a}
+
+.warhead{display:flex;gap:8px;align-items:center}#warbar{flex:1}#duelAudio{flex:0 0 58px;margin:0}#arena,#field{user-select:none;-webkit-user-select:none}
+#pop.battle{overscroll-behavior:contain;background:linear-gradient(160deg,#162e3c,#091420)}
+#arena{border:1px solid #b9975e;border-radius:5px}
+#squads button,#melee button,#tactics button,#duelAudio{min-height:44px;touch-action:manipulation}
+#squads button{font-variant-numeric:tabular-nums}
+#squads button[aria-pressed=true]{background:#53412c;border-color:#ffda86}
+@media(max-width:560px){
+#pop.battle #squads{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#squads #champ{grid-column:1/-1;margin:0;min-height:39px}
+#pop.battle #squads button{font-size:12px;white-space:normal;padding:3px}
+#melee button,#tactics button{font-size:12px}
+#tipWar{min-height:58px;font-size:13px}
+#pop.battle{width:100vw;margin:auto;max-width:100vw}
+header{justify-content:space-evenly}
+header button{min-height:38px}
+}
+@media(orientation:landscape) and (max-height:580px){
+#pop.battle{grid-template-columns:minmax(0,1fr) minmax(265px,36%);gap:0 6px;padding:4px 10px 4px 4px}
+#pop.battle #arena{grid-row:1/6;grid-column:1;max-width:calc((100dvh - 18px)*1.777);margin:auto}
+#squads button,#melee button,#tactics button,#duelAudio{min-height:36px;margin:1px 0;padding:2px;font-size:12px}
+#squads,#melee,#tactics{gap:3px}
+#warbar{font-size:13px}#tipWar{margin:1px;font-size:11px;min-height:26px}
+}
+#homeBase{float:right;padding:8px;background:#493824;color:#ffe9a7}#bar{min-height:39px}#pop.village{width:min(98vw,750px);padding:14px}
+#courtyard{width:100%;max-width:none;image-rendering:pixelated;border:1px solid #bb8a51}
+.vhead,.jobs,.trade>div,.stocks{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.vhead button{width:auto;text-align:center;margin:0}.vhead{margin-bottom:10px}.stocks{display:block;text-align:center;padding:8px;color:#ffdb95}
+.trade{width:33%;border:1px solid #5a6f7b;text-align:center;padding:6px 2px;background:#13283b}
+.trade span{display:block;font:14px system-ui;color:#d1e1de}.trade button{width:38%;font:bold 21px Georgia;text-align:center;margin:4px 0;padding:8px 0}
+.vbuild{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vbuild button{margin:0;font:bold 15px Georgia}.vbuild em{font-size:12px}
+#pop p.guide{font:14px/1.4 system-ui}
+@media(max-width:580px){#bar{font-size:11px;gap:4px;padding:4px}#homeBase{font-size:13px;min-height:39px}#pop.village{padding:10px}.vhead h2{font-size:19px}.vhead button{font-size:13px}.trade{font-size:14px}.trade>div{gap:2px}.vbuild button{padding:9px}}
+.choice{border-top:1px solid #ac885882;margin-top:12px;padding-top:4px}.choice .primary{font-size:17px}.choice .primary em{color:#433624}.ruta{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.ruta button{padding:4px;font-size:clamp(12px,3vw,17px);text-align:center;min-height:46px}#pista{min-height:112px}#pista button{min-height:46px}.bstats{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:6px 9px;margin-bottom:6px;background:linear-gradient(90deg,#122432,#1c1e2a);border:1px solid #8a6f44;border-radius:4px;font:13px/1.3 system-ui;color:#f5dda7}.bctrl{display:flex;align-items:center;gap:10px;margin:7px 0;touch-action:none}.bjoy{position:relative;flex:none;width:86px;height:86px;border-radius:50%;border:2px solid #b89458;background:radial-gradient(circle,#1e3242,#0d1822);touch-action:none;user-select:none;-webkit-user-select:none}.bknob{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #f0cb83;background:radial-gradient(circle at 35% 30%,#c89652,#6f4828);pointer-events:none}.bacts{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}.bacts button{margin:0;min-height:44px;padding:6px 4px;text-align:center;font:600 13px system-ui;touch-action:manipulation}.bnav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}.bnav button{margin:0;min-height:42px;padding:5px 3px;font-size:12px;text-align:center}.rpg-sheet{display:flex;gap:10px;align-items:center;padding:8px;margin-bottom:8px;border:1px solid #8e7043;background:#0e1b26;border-radius:4px}.rpg-face{width:54px;flex:none;border:1px solid #d1ab68;border-radius:3px}#pista{min-height:112px;padding:9px;border:1px solid #8a6e42;background:linear-gradient(170deg,#122230,#0a141d);border-radius:5px}#pista button{min-height:44px}@media(max-width:580px){.bnav{grid-template-columns:repeat(2,1fr)}.bjoy{width:78px;height:78px}.bacts button{font-size:12px;min-height:44px}}@media(orientation:landscape) and (max-height:580px){#pop.village{width:98vw;padding:7px}.bctrl{gap:6px;margin:4px 0}.bjoy{width:72px;height:72px}.bacts{grid-template-columns:repeat(4,1fr)}.bacts button{min-height:40px;font-size:11px}.bnav{grid-template-columns:repeat(4,1fr);margin:4px 0}.bnav button{min-height:36px;font-size:11px}}</style>
+<section><header><a href="./">‹ Inicio</a><small>Conquista</small><button id=warAudio onclick="switchWarSound()">♫ No</button><button id=profile onclick="leaderInfo()">Héroe</button><button onclick="bag()">Inventario</button><button onclick="pauseWar()">Ⅱ Pausa</button></header>
+<article><div><button onclick="openBase()" id=homeBase>⌂ Bastión</button><div id=bar></div><canvas id=field width=960 height=672 aria-label="Mapa de guerra"></canvas><div id=report onclick="scout()" role=button tabindex=0 onkeydown="if(event.key===&quot;Enter&quot;)scout()"></div><div id=news aria-live=polite></div></div>
+<aside><div id=hero></div><div id=objective></div><button id=mission onclick="housePanel()"></button><hr><small id=clock></small><h2 id=town></h2><div id=garrison></div><div id=hint></div><div id=orders></div><div id=build></div><button onclick="selectBase()">⌂ Guarnición</button> <button onclick="rules()">Órdenes</button> <button onclick="speed()">×<span id=rate>1</span></button></aside></article></section>
+<dialog id=pop></dialog><script src=frente.js></script><script src=atlas.js></script><script src=persona.js></script><script src=pulso.js></script><script src=combate.js></script><script src=casas.js></script><script src=bastion.js></script><script src=patio.js></script><script src=archivo.js></script><script src=gobierno.js></script><script src=guerra.js></script></html>

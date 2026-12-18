@@ -1,0 +1,15 @@
+body{background:radial-gradient(ellipse at 50% 25%,#24383e 0,#101b24 52%,#081017 100%);color:#f7e9c9;min-height:100svh}
+main{width:min(95vw,650px,calc(115svh - 342px));padding:14px 0}
+header{padding:0 3px}header div{margin-right:auto}header svg{width:36px;margin-right:5px}header small{letter-spacing:3px;font-size:10px}h1{font:normal 27px Georgia;letter-spacing:.7px}
+a,button{background:linear-gradient(#233640,#18262e);border:1px solid #53605a;border-radius:5px;color:#f4ddac}
+#map{border:2px solid #c59750;border-radius:3px;box-shadow:0 0 0 2px #09151a,0 0 0 3px #6e6144,0 12px 32px #0006}
+#where{border:1px solid #f4cd8270;letter-spacing:.8px;padding:7px 10px;background:#101922e6}
+#journal{position:absolute;right:7px;top:7px;font: bold 12px Georgia;background:#101922ed;padding:7px 10px;border-color:#d9b674}
+#quest{font:17px/1.28 Georgia;margin:6px 0 0;min-height:42px}
+#task{padding:6px 4px 9px;border-bottom:1px solid #92825c55}
+nav{padding:10px 8% 4px}#pad{gap:0;filter:drop-shadow(0 4px 2px #0006);position:relative}#pad:before{content:'';position:absolute;background:radial-gradient(circle,#14212a 25%,#40535a 28%,#293942 42%);inset:33% 32%;z-index:-1}
+#pad button{background:linear-gradient(#43565b,#283942);border:1px solid #778282;border-radius:10px;color:#cdd3bd;text-shadow:0 2px 1px #0b1d24;font-size:17px}#pad button:active{background:#9e7643}
+#act{background:radial-gradient(circle at 35% 23%,#ec9564,#ad4532 55%,#6b2428 75%);color:#fff3ce;border:3px double #ebb972;font: bold 30px Georgia;text-shadow:1px 2px #69282c;box-shadow:0 4px #53212a,0 3px 0 6px #10191e,0 3px 0 7px #706149}
+#act:active{transform:translateY(3px)}footer{margin-top:7px}#note,dialog{border:1px solid #d6af69;background:#121f28f7;color:#f8e8c5;box-shadow:inset 0 0 0 3px #101a1e,inset 0 0 0 4px #796246,0 5px 30px #0007;font:17px/1.35 Georgia;padding:16px}
+dialog{width:min(90vw,420px);max-height:86svh;border-radius:5px}dialog::backdrop{background:#060d16b8}dialog h2{font-weight:400;margin:7px 0}dialog button{width:100%;margin-top:8px}dialog strong{color:#f2bb6e}dialog p{margin:10px 0}dialog hr{border:0;border-top:1px solid #766342}
+@media(max-height:740px){main{padding:6px 0}nav{padding-top:5px}#quest{font-size:15px;min-height:34px}#task{padding:4px}header svg{width:29px}}
